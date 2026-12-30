@@ -458,11 +458,13 @@ class AppraisalFormsController extends Controller
             ]);    
         }catch(Exception $e){
             \DB::rollback();
-            Log::info($e);
+            Log::error("Appraisal Form Submit error $id:", [
+                'error' => $e
+            ]);
 
             return response()->json([
                 'success'=>false,
-                'message'=> 'There is an error in saving Peer To Peer.'.$e->getMessage()
+                'message'=> 'There is an error in submitting Appraisal Form.'.$e->getMessage()
             ]);
         }
     }
@@ -568,7 +570,9 @@ class AppraisalFormsController extends Controller
             ]);        
         }catch(Exception $e){
             \DB::rollback();
-            Log::info($e);
+            Log::error("Appraisal Form Save error $id:", [
+                'error' => $e
+            ]);
 
             return response()->json([
                 'success'=>false,
